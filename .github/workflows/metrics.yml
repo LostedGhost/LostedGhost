@@ -1,4 +1,5 @@
-# Génère les cartes de stats du README dans le dépôt de profil (dossier metrics/).
+# Génère les cartes de stats du README (metrics/stats.svg et metrics/languages.svg)
+# avec .github/scripts/stats.py, puis les committe si elles ont changé.
 # Prérequis : un secret METRICS_TOKEN (token GitHub classique, scopes public_repo + read:user).
 name: Stats GitHub
 
@@ -8,27 +9,35 @@ on:
   workflow_dispatch:       # lancement manuel depuis l'onglet Actions
   push:
     branches: [main]
-    paths: [".github/workflows/metrics.yml"]
+    paths: [".github/workflows/metrics.yml", ".github/scripts/stats.py"]
 
 permissions:
   contents: write
 
 jobs:
-  metrics:
+  stats:
     runs-on: ubuntu-latest
     steps:
-      - name: Carte de stats
-        uses: lowlighter/metrics@latest
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
         with:
-          token: ${{ secrets.METRICS_TOKEN }}
-          filename: metrics/general.svg
-          template: classic
-          base: header, activity, community, repositories
-          config_timezone: Africa/Porto-Novo
-          config_twemoji: yes
-          plugin_isocalendar: yes
-          plugin_isocalendar_duration: full-year
-          plugin_languages: yes
-          plugin_languages_limit: 8
-          plugin_languages_details: percentage
-          plugin_languages_ignored: html, css, shell, batchfile, procfile, mako, nsis
+          python-version: "3.12"
+
+      - name: Générer les cartes
+        env:
+          GH_TOKEN: ${{ secrets.METRICS_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
+        run: python -I .github/scripts/stats.py
+
+      - name: Committer les cartes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add metrics/
+          if git diff --cached --quiet; then
+            echo "Cartes inchangées"
+          else
+            git commit -m "Mise à jour des cartes de stats [skip ci]"
+            git push
+          fi
