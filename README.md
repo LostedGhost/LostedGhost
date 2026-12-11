@@ -121,10 +121,7 @@ Autodidacte, j'aime apprendre une nouvelle technologie dès qu'elle résout un v
 ## 📊 Mes stats GitHub
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/LostedGhost/LostedGhost/main/metrics/general.svg" alt="Statistiques GitHub" />
-</p>
-<p align="center">
-  <img src="https://raw.githubusercontent.com/LostedGhost/LostedGhost/main/metrics/languages.svg" alt="Langages les plus utilisés" />
+  <img src="https://raw.githubusercontent.com/LostedGhost/LostedGhost/main/metrics/general.svg" alt="Statistiques GitHub et langages les plus utilisés" />
 </p>
 
 ## 🤝 Travaillons ensemble
